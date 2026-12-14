@@ -20,6 +20,7 @@
     "prueba": "github:Hector3008/microservicio-prueba-",
     "stock": "github:Hector3008/stock",
     "tobt": "github:Hector3008/tobt",
+    "tocr": "github:Hector3008/tocr",
     "topd": "github:Hector3008/topd"
   },
   "type": "module",
