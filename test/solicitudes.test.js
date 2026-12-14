@@ -143,7 +143,9 @@ describe("formulario público", () => {
     assert.equal(r.headers.get("cache-control"), "no-store");
     assert.equal(r.headers.get("referrer-policy"), "no-referrer");
     assert.ok(!/<script/i.test(h));
-    assert.match(h, /name="servicios" value="tobt"[^>]* checked/);
+    assert.match(h, /name="servicios" value="tobt"/);
+    assert.match(h, /name="servicios" value="tocr"/);
+    assert.doesNotMatch(h, /value="tocr"[^>]* checked/);
     assert.match(h, /name="sitio"/);
     assert.match(h, /href="\/terminos"/);
     assert.match(h, /action="\/crear-empresa"/);
@@ -162,7 +164,7 @@ describe("formulario público", () => {
     assert.match(m.asunto, /Café Aurora/);
     const llamada = t.core.llamadas[0][1];
     assert.deepEqual(llamada.servicios, ["tobt"]);
-    assert.deepEqual(llamada.serviciosPermitidos, ["tobt"]);
+    assert.deepEqual(llamada.serviciosPermitidos, ["tobt", "tocr"]);
     assert.deepEqual(llamada.aceptoTerminos, { terminos: "2026-10-26", privacidad: "2026-10-29" });
     const ok = await t.pedir("/crear-empresa?enviada=1");
     assert.match(await ok.text(), /Recibimos tu solicitud/);

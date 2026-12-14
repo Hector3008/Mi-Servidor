@@ -8,6 +8,12 @@ export const SERVICIOS_SOLICITABLES = [
     info: "tobt/info",
     carta: (slug) => `tobt/catalogo/${slug}`, // la página pública que tendrá la empresa con este servicio
   },
+  {
+    codigo: "tocr",
+    nombre: "tocr",
+    descripcion: "Clientes, mascotas u otros sujetos atendidos, productos y servicios prestados por caso, con fotos; pensado para veterinarias y negocios de servicio.",
+    // sin página de presentación ni página pública todavía
+  },
 ];
 
 export const codigosSolicitables = () => SERVICIOS_SOLICITABLES.map((s) => s.codigo);

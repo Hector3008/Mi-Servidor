@@ -77,7 +77,7 @@ export function paginaFormulario({ cfg, base, v = {}, campos = {}, general = "",
   const moneda = v.moneda || MONEDA_DEL_PAIS[pais] || "PEN";
   const elegidos = new Set(Array.isArray(v.servicios) ? v.servicios : v.servicios ? [v.servicios] : SERVICIOS_SOLICITABLES.length === 1 ? [SERVICIOS_SOLICITABLES[0].codigo] : []);
   const servicios = SERVICIOS_SOLICITABLES.map(
-    (s) => `<label class="opcion"><input type="checkbox" name="servicios" value="${esc(s.codigo)}"${elegidos.has(s.codigo) ? " checked" : ""}><span><strong>${esc(s.nombre)}</strong><small>${esc(s.descripcion)} <a href="${esc(base)}/${esc(s.info)}">Conocer más</a></small></span></label>`,
+    (s) => `<label class="opcion"><input type="checkbox" name="servicios" value="${esc(s.codigo)}"${elegidos.has(s.codigo) ? " checked" : ""}><span><strong>${esc(s.nombre)}</strong><small>${esc(s.descripcion)}${s.info ? ` <a href="${esc(base)}/${esc(s.info)}">Conocer más</a>` : ""}</small></span></label>`,
   ).join("");
   const cuerpo = `
     <h1>Crea tu empresa en ${esc(cfg.plataforma)}</h1>
